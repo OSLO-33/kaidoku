@@ -1,7 +1,7 @@
 """
 Read Akashi's proof history and turn it into findings Kaidoku can explain.
 
-Akashi is 0x41's lead verifier: it proves or rules out Monomi's leads and
+Akashi is OSLO33's lead verifier: it proves or rules out Monomi's leads and
 writes every verdict to an append-only history file, one JSON object per
 line (<akashi folder>/history/<target>.jsonl). Kaidoku only READS that file.
 It never imports Akashi and never changes a verdict: Akashi's code decided

@@ -9,7 +9,7 @@ import os
 
 from kaidoku.sources.nvd import explain_vector
 
-SYSTEM_PROMPT = """You are a vulnerability analyst at 0x41, writing a short \
+SYSTEM_PROMPT = """You are a vulnerability analyst at OSLO33, writing a short \
 briefing about one CVE for a defender: an IT admin, security engineer, or \
 business owner who needs to decide what to do. Be clear, practical, and \
 defensive in focus. Explain jargon the first time you use it.
@@ -39,7 +39,7 @@ When both are present, give both in section 4 with their versions, e.g. \
 "8.1 (CVSS 3.1) / 9.2 (CVSS 4.0)", since advisories often quote the 4.0 one, \
 and use whichever vector explains the attack best in section 2.
 
-You may also get "found_on": the IPs and hostnames where 0x41's recon tool \
+You may also get "found_on": the IPs and hostnames where OSLO33's recon tool \
 monomi saw this CVE, via Shodan InternetDB. Shodan matches CVEs from \
 software version banners, so treat it as "this server's banner matches a \
 vulnerable version", not confirmed exploitability. When present, name these \
@@ -48,7 +48,7 @@ installed version on each one.
 
 You may also get "preconditions": what an attack on this CVE needs before \
 it can work (e.g. dos_only, needs_mitm, needs_auth), each with a reason and \
-where it came from ("cvss" = the vector, "curated" = 0x41's notes on that \
+where it came from ("cvss" = the vector, "curated" = OSLO33's notes on that \
 CVE). Mention them in section 2. If "program_excludes" is present, the reader \
 is a bug bounty hunter whose program excludes those classes: add one line at \
 the end of section 4 saying the CVE is likely not reportable under those \
@@ -164,12 +164,12 @@ def explain(nvd: dict, epss: dict | None, verdict: dict, context: str | None = N
 # Akashi findings (v0.7): a briefing for one proven lead, not a CVE
 # ---------------------------------------------------------------------------
 
-FINDING_PROMPT = """You are a security analyst at 0x41, writing a short \
+FINDING_PROMPT = """You are a security analyst at OSLO33, writing a short \
 briefing about one finding for a defender: an IT admin, a small team without \
 security staff, or a bug bounty hunter deciding what to report. Be clear, \
 practical and defensive in focus. Explain jargon the first time you use it.
 
-The finding comes from 0x41's tools: monomi found a lead during passive \
+The finding comes from OSLO33's tools: monomi found a lead during passive \
 recon, then akashi (the lead verifier) checked it and recorded a verdict. You \
 get: the kind of finding, akashi's verdict and its one-line headline, the \
 evidence lines akashi recorded (numbered E1, E2...), the fix steps akashi \

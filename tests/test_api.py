@@ -1,7 +1,7 @@
 """
-The contract with the 0x41 pipeline (v0.8): what kaidoku.api returns.
+The contract with the s33k pipeline (v0.8): what kaidoku.api returns.
 
-`0x41 run` will call these instead of the command line. If a change renames
+`s33k vet` calls these instead of the command line. If a change renames
 or drops one of these keys, this fails before the pipeline breaks: add keys
 freely, but renaming or removing one needs API_VERSION bumped and the
 pipeline updated. NVD, EPSS, CISA KEV and Claude are all stubbed: no network.

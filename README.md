@@ -1,16 +1,16 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0x41io/kaidoku/main/assets/kaidoku-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/0x41io/kaidoku/main/assets/kaidoku-light.png">
-    <img src="https://raw.githubusercontent.com/0x41io/kaidoku/main/assets/kaidoku-banner.png" alt="kaidøku by 0x41" width="420">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OSLO-33/kaidoku/main/assets/kaidoku-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OSLO-33/kaidoku/main/assets/kaidoku-light.png">
+    <img src="https://raw.githubusercontent.com/OSLO-33/kaidoku/main/assets/kaidoku-banner.png" alt="kaidøku by OSLO33" width="420">
   </picture>
 </p>
 
-**kaidoku** by 0x41: **findings and CVEs, explained.**
+**kaidoku** by OSLO33: **findings and CVEs, explained.**
 
-*Kaidoku (解読) is Japanese for "decipher".* Give it a CVE ID and it pulls the official data, tells you how urgent it really is, and (optionally) has Claude explain it in plain English: what it is, how an attack works, who's affected, and what to do. Give it [akashi](https://github.com/0x41io/akashi)'s proof history and it explains every finding akashi proved: what was found, the proof, the fix, and whether the fix worked.
+*Kaidoku (解読) is Japanese for "decipher".* Give it a CVE ID and it pulls the official data, tells you how urgent it really is, and (optionally) has Claude explain it in plain English: what it is, how an attack works, who's affected, and what to do. Give it [akashi](https://github.com/OSLO-33/akashi)'s proof history and it explains every finding akashi proved: what was found, the proof, the fix, and whether the fix worked.
 
-**The 0x41 suite:** [mønømi](https://github.com/0x41io/monomi) finds · [akashi](https://github.com/0x41io/akashi) proves · **kaidoku explains**.
+**The OSLO33 suite:** [mønømi](https://github.com/OSLO-33/monomi) finds · [akashi](https://github.com/OSLO-33/akashi) proves · **kaidoku explains**.
 
 Most CVE pages give you a wall of text and a CVSS number. kaidoku combines the three signals security teams actually use to prioritize:
 
@@ -37,7 +37,7 @@ Most CVE pages give you a wall of text and a CVSS number. kaidoku combines the t
 - **"Are we affected?" prompt for a coding agent (`--agent-prompt [FILE]`):** writes a prompt you paste into Claude Code, Codex or another agent running in your repository. It's told to stay read-only (no edits, installs, builds or network), to check lockfiles first for exact versions, to treat the CVE data as untrusted (it sits in a marked block that text inside it can't close), and to answer in one fixed JSON shape: `affected` yes / no / unknown, with file, line, package and version as evidence
 - **Batch triage:** feed it a list, a scanner export, or piped input, and get a ranked table, most urgent first (KEV, then EPSS, then CVSS)
 - **Reads CVEs from any text:** Nessus/OpenVAS/Trivy exports, CSVs, emails, advisories. If a CVE ID is in there, kaidoku finds it
-- **Reads [mønømi](https://github.com/0x41io/monomi) scans (`--monomi FILE`):** feed it monomi's `--json` output and every CVE keeps the host and IP it was found on. The card gets a **Found on** line, batch tables get a **Found on** column, and AI briefings name the affected hosts and suggest verifying each one. CDN edge IPs are skipped, same as in monomi, and so are IPs monomi labels as someone else's server (`not_own`, from monomi v1.23.1: third-party hosting or a shared front door)
+- **Reads [mønømi](https://github.com/OSLO-33/monomi) scans (`--monomi FILE`):** feed it monomi's `--json` output and every CVE keeps the host and IP it was found on. The card gets a **Found on** line, batch tables get a **Found on** column, and AI briefings name the affected hosts and suggest verifying each one. CDN edge IPs are skipped, same as in monomi, and so are IPs monomi labels as someone else's server (`not_own`, from monomi v1.23.1: third-party hosting or a shared front door)
 - **Saved briefings** in `reports/` (always next to kaidoku.py, wherever you run it from), and **JSON export** (always a list, even for one CVE)
 - **Treats outside data as untrusted:** text from the NVD, CISA and Shodan is stripped of terminal escape codes before printing, and the AI is told to ignore any instructions hidden in it
 - **Explains akashi's proven findings (`--akashi FILE`):** reads akashi's proof history and gives every lead a card: its state (**CONFIRMED**, **UNCLEAR**, **FIXED**, **RULED OUT**), its history (confirmed → still open → fixed), the proof akashi recorded, the exact fix and who owns it, and for an unclear lead the next step that would settle it. Ranked most urgent first. Works without AI. With `--ai`, Claude writes a briefing that must cite akashi's evidence and is told the verdict is final: it explains akashi's verdict, it never changes it. Also explains akashi's app-logic findings (since akashi v0.3, e.g. broken access control between your own accounts), with the right re-check command for each kind of finding
@@ -48,7 +48,7 @@ Most CVE pages give you a wall of text and a CVSS number. kaidoku combines the t
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/0x41io/kaidoku.git
+git clone https://github.com/OSLO-33/kaidoku.git
 cd kaidoku
 python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -65,7 +65,7 @@ command on your PATH, so `kaidoku CVE-2021-44228` works from any folder.
 
 ### As a library (v0.8)
 
-The 0x41 pipeline calls kaidoku directly. Both functions are quiet (they print
+The s33k pipeline calls kaidoku directly. Both functions are quiet (they print
 nothing and write no files) and return the same data as `--json`:
 
 ```python
@@ -129,9 +129,9 @@ python kaidoku.py CVE-2024-3400 CVE-2023-4966 --agent-prompt
 # Plain output (also honors NO_COLOR)
 python kaidoku.py CVE-2021-44228 --no-color
 ```
-### From monomi (0x41 pipeline)
+### From monomi (OSLO33 pipeline)
 
-Run a recon scan with [mønømi](https://github.com/0x41io/monomi), then triage what it found, with each CVE tied to the server it's on:
+Run a recon scan with [mønømi](https://github.com/OSLO-33/monomi), then triage what it found, with each CVE tied to the server it's on:
 
 ```bash
 # in the monomi folder: recon + Shodan ports/CVEs, saved as JSON
@@ -146,7 +146,7 @@ monomi's CVEs come from Shodan InternetDB, which matches them from software vers
 
 ### From akashi (prove, fix, re-check, explained)
 
-[akashi](https://github.com/0x41io/akashi) proves monomi's leads and records every verdict in a proof history, one file per target. Point kaidoku at that file:
+[akashi](https://github.com/OSLO-33/akashi) proves monomi's leads and records every verdict in a proof history, one file per target. Point kaidoku at that file:
 
 ```bash
 # in the akashi folder: prove the leads, apply the fixes, re-check
@@ -231,7 +231,7 @@ kaidoku/                    the repo
 ├── pyproject.toml          # pip install -e . (the kaidoku command)
 ├── kaidoku/                # the package
 │   ├── cli.py              # the command line
-│   ├── api.py              # what the 0x41 pipeline calls (quiet, returns data)
+│   ├── api.py              # what the s33k pipeline calls (quiet, returns data)
 │   ├── home.py             # where reports/ and cache/ live (KAIDOKU_HOME)
 │   ├── triage.py           # rule-based urgency verdict (KEV > EPSS > CVSS)
 │   ├── preconditions.py    # what an attack needs (DoS, MITM, auth...) + --exclusions
@@ -287,20 +287,21 @@ python3 -m pytest -v
 - [x] v0.10.3: names akashi v0.6.0's `exposed_file` findings "Files served by mistake" on the card and in the AI briefing, instead of the raw rule name, and an unclear one gets its own next step: run akashi again with the program's research header (a host that refuses every path is often a WAF blocking it), `recheck` if it was confirmed before, `verify` if not
 - [x] v0.10.4: licensed AGPL-3.0-only from this version on (earlier versions stay MIT; see Licensing). No change in behavior
 - [x] v0.10.5: names akashi v0.7.0's `dangling_ns` findings "Broken DNS delegation", and an unclear one gets its own next step: check the named nameservers by hand, confirm with the registry if one's domain has no registration found, remove the delegation or recreate the zone, then `akashi recheck`
+- [x] v0.11.0: the suite is now OSLO33 (code name 0x33), and the `0x41` command is `s33k`. The repo moved to github.com/OSLO-33/kaidoku (old links redirect). The banner reads `by Øx33`, the User-Agent `oslo33-kaidoku/...`, curated notes are marked `(OSLO33 note)`, and the AI briefings are written as OSLO33. CVE data, urgency, tags and every `kaidoku.api` field are unchanged
 - [ ] Read the coding agent's answer back (`--agent-answer`), then re-check after the fix
 - [ ] Version-aware stack matching (reading lockfiles for exact versions)
 - [ ] Web UI with PDF report export
 
 ## Licensing
 
-Copyright (c) 2026 0x41.
+Copyright (c) 2026 OSLO33.
 
 From v0.10.4 on, kaidoku is licensed under the **GNU Affero General Public License v3.0 only** (AGPL-3.0-only); see [LICENSE](LICENSE). Versions before v0.10.4 were released under the MIT License and stay under it.
 
 In short: you can use, study, change and share it. If you share a changed version, or run one as a network service other people use, you must make its source available to them under the same license. This is a summary; the LICENSE text is what counts.
 
-Outside contributions need a contributor license agreement (CLA), so 0x41 can keep licensing the project as a whole. Open an issue and ask before sending a pull request.
+Outside contributions need a contributor license agreement (CLA), so OSLO33 can keep licensing the project as a whole. Open an issue and ask before sending a pull request.
 
 ---
 
-Built by **0x41**. See also [mønømi](https://github.com/0x41io/monomi), passive domain recon with AI analysis.
+Built by **OSLO33**. See also [mønømi](https://github.com/OSLO-33/monomi), passive domain recon with AI analysis.

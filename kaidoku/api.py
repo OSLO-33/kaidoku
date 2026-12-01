@@ -1,5 +1,5 @@
 """
-Kaidoku as a library (v0.8): what the 0x41 pipeline (`0x41 run`) calls.
+Kaidoku as a library (v0.8): what the s33k pipeline (`s33k vet`) calls.
 
 Two functions, both quiet: they print nothing and write no files, so the
 caller decides what to show and where to save. They return the same data the
