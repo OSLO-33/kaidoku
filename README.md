@@ -87,6 +87,16 @@ export ANTHROPIC_API_KEY="your-key-here"
 export CLAUDE_MODEL="model-id-here"   # optional; defaults to the newest Sonnet
 ```
 
+**Another model instead of Claude** (v0.12.0): any model that speaks the OpenAI chat API, local (Ollama, LM Studio, llama.cpp's server, vLLM) or hosted (Venice, OpenRouter, ...). The same three settings MONOMI reads (v1.34.0), so one set points both tools at the same model:
+
+```bash
+export O33_AI_URL="http://localhost:11434/v1"   # the API's base URL (this one is Ollama's)
+export O33_AI_MODEL="llama3.1:70b"              # required: the model to ask
+export O33_AI_KEY="your-key-here"               # only if the service needs a key
+```
+
+With `O33_AI_URL` set, `--ai` sends the same prompt and data there and no Claude key is needed; unset it to go back to Claude. The briefing names where it ran (`llama3.1:70b via localhost:11434`). Plain `http://` is allowed only to this machine (anything else must be `https://`), redirects are refused, and the key goes only in the request header, never in the URL, the terminal or a briefing. The urgency verdict is still decided by code; a smaller model may just write a weaker briefing.
+
 **NVD** (only if you look up a lot of CVEs): without a key the NVD allows about 5 lookups per 30 seconds. A [free NVD key](https://nvd.nist.gov/developers/request-an-api-key) raises that to 50. KAIDOKU paces its lookups to stay under either limit.
 
 ```bash
@@ -236,7 +246,8 @@ kaidoku/                    the repo
 │   ├── triage.py           # rule-based urgency verdict (KEV > EPSS > CVSS)
 │   ├── preconditions.py    # what an attack needs (DoS, MITM, auth...) + --exclusions
 │   ├── agent_prompt.py     # --agent-prompt: "are we affected?" for a coding agent
-│   ├── analysis.py         # Claude briefings (CVEs and akashi findings)
+│   ├── analysis.py         # AI briefings (CVEs and AKASHI findings); Claude by default
+│   ├── llm.py              # any OpenAI-compatible endpoint for --ai (O33_AI_URL)
 │   ├── monomi_import.py    # reads monomi --json (CVEs + where they were found)
 │   ├── akashi_import.py    # reads akashi's proof history (findings, states, timelines)
 │   ├── envprofile.py       # environment profile + stack matching
@@ -291,6 +302,7 @@ python3 -m pytest -v
 - [x] v0.11.1: the tool names are written MONOMI, AKASHI and KAIDOKU everywhere they're shown, and the banner reads `by OSLO-33`. Commands (`kaidoku`, `--monomi`, `--akashi`), CVE data and every `kaidoku.api` field are unchanged
 - [x] v0.11.2: the names v0.11.1 missed ("Read N lead(s) from AKASHI's proof history", "from MONOMI's scan", the card's source lines and two README headings). Display text only
 - [x] v0.11.3: the company is written OSLO-33 (was OSLO33), including curated notes' `(OSLO-33 note)` and the AI prompts; the User-Agent `oslo33-kaidoku/...` keeps its name. Display text only
+- [x] v0.12.0: `--ai` on any OpenAI-compatible endpoint, the same as MONOMI v1.34.0: set `O33_AI_URL` and `O33_AI_MODEL` (and `O33_AI_KEY` if the service needs one) to use a local or another hosted model instead of Claude, for CVE and AKASHI finding briefings alike. Plain http only to this machine, redirects refused, the key never shown. Claude stays the default and its briefings don't change
 - [ ] Read the coding agent's answer back (`--agent-answer`), then re-check after the fix
 - [ ] Version-aware stack matching (reading lockfiles for exact versions)
 - [ ] Web UI with PDF report export

@@ -1,7 +1,9 @@
 """
-AI layer: Claude turns raw CVE data into a plain-English briefing.
+AI layer: the AI turns raw CVE data (and AKASHI findings) into a plain-English briefing.
 
-Requires an Anthropic API key in the ANTHROPIC_API_KEY environment variable.
+Claude by default (ANTHROPIC_API_KEY). With O33_AI_URL set, any
+OpenAI-compatible endpoint instead (v0.12.0, see llm.py). Either way the
+prompt and the data are the same, and code has already decided the verdict.
 """
 
 import json
@@ -114,18 +116,46 @@ def pick_model(client) -> str:
     return _MODEL
 
 
-def explain(nvd: dict, epss: dict | None, verdict: dict, context: str | None = None,
-            stack: dict | None = None, found_on: list | None = None,
-            pre: list | None = None, excluded: list | None = None) -> tuple[str, str]:
-    """Send CVE data to Claude. Returns (markdown_briefing, model_used)."""
+CUT_OFF_NOTE = "\n\n> **Note:** this briefing hit the length limit and was cut off."
+
+
+def ask(system: str, user: str, max_tokens: int) -> tuple[str, str]:
+    """One question to the AI. Returns (text, model_used).
+
+    O33_AI_URL set: that OpenAI-compatible endpoint (llm.py). Otherwise
+    Claude, exactly as before v0.12.0.
+    """
+    from kaidoku import llm
+    if llm.configured():
+        text, model, cut_off = llm.complete(system, user, max_tokens)
+    else:
+        text, model, cut_off = ask_claude(system, user, max_tokens)
+    return (text + CUT_OFF_NOTE if cut_off else text), model
+
+
+def ask_claude(system: str, user: str, max_tokens: int) -> tuple[str, str, bool]:
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        raise RuntimeError("ANTHROPIC_API_KEY is not set (see README for the API key step).")
+        raise RuntimeError("ANTHROPIC_API_KEY is not set (see README for the API key step), "
+                           "or set O33_AI_URL and O33_AI_MODEL to use another model.")
 
     import anthropic  # imported here so lookups without --ai don't need it
 
     client = anthropic.Anthropic()
     model = pick_model(client)
+    msg = client.messages.create(
+        model=model,
+        max_tokens=max_tokens,
+        system=system,
+        messages=[{"role": "user", "content": user}],
+    )
+    text = "".join(block.text for block in msg.content if block.type == "text")
+    return text, model, msg.stop_reason == "max_tokens"
 
+
+def explain(nvd: dict, epss: dict | None, verdict: dict, context: str | None = None,
+            stack: dict | None = None, found_on: list | None = None,
+            pre: list | None = None, excluded: list | None = None) -> tuple[str, str]:
+    """Send CVE data to the AI. Returns (markdown_briefing, model_used)."""
     payload = {
         "nvd": {k: v for k, v in nvd.items() if k != "vector_explained"},
         "cvss_vector_plain_english": dict(nvd.get("vector_explained") or []),
@@ -147,17 +177,7 @@ def explain(nvd: dict, epss: dict | None, verdict: dict, context: str | None = N
     content = "CVE data (JSON):\n```json\n" + json.dumps(payload, indent=2) + "\n```"
     if context:
         content += f"\n\nReader's environment (tailor sections 4-6 to this):\n{context}"
-
-    msg = client.messages.create(
-        model=model,
-        max_tokens=4000,
-        system=SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": content}],
-    )
-    text = "".join(block.text for block in msg.content if block.type == "text")
-    if msg.stop_reason == "max_tokens":
-        text += "\n\n> **Note:** this briefing hit the length limit and was cut off."
-    return text, model
+    return ask(SYSTEM_PROMPT, content, 4000)
 
 
 # ---------------------------------------------------------------------------
@@ -243,27 +263,10 @@ def finding_payload(lead: dict, target: str) -> dict:
 
 
 def explain_finding(lead: dict, target: str, context: str | None = None) -> tuple[str, str]:
-    """Send one AKASHI finding to Claude. Returns (markdown_briefing, model_used)."""
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        raise RuntimeError("ANTHROPIC_API_KEY is not set (see README for the API key step).")
-
-    import anthropic  # imported here so runs without --ai don't need it
-
-    client = anthropic.Anthropic()
-    model = pick_model(client)
+    """Send one AKASHI finding to the AI. Returns (markdown_briefing, model_used)."""
     fence = "`" * 3  # built, not typed, so this file pastes safely in chat
     content = ("Finding data (JSON):\n" + fence + "json\n"
                + json.dumps(finding_payload(lead, target), indent=2) + "\n" + fence)
     if context:
         content += f"\n\nReader's environment (tailor sections 3 and 5 to this):\n{context}"
-
-    msg = client.messages.create(
-        model=model,
-        max_tokens=3000,
-        system=FINDING_PROMPT,
-        messages=[{"role": "user", "content": content}],
-    )
-    text = "".join(block.text for block in msg.content if block.type == "text")
-    if msg.stop_reason == "max_tokens":
-        text += "\n\n> **Note:** this briefing hit the length limit and was cut off."
-    return text, model
+    return ask(FINDING_PROMPT, content, 3000)

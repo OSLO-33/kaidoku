@@ -21,7 +21,7 @@ import sys
 import time
 from datetime import datetime
 
-from kaidoku import (agent_prompt, akashi_import, analysis, envprofile, home, monomi_import, preconditions,
+from kaidoku import (agent_prompt, akashi_import, analysis, envprofile, home, llm, monomi_import, preconditions,
                      triage, ui)
 from kaidoku.sources import epss, kev, nvd
 from kaidoku.ui import fail, good, info, warn
@@ -100,7 +100,7 @@ def lookup(cve_id: str, score: dict | None, catalog: dict, profile: dict | None,
         print()
                 # --context wins for this run; otherwise use the profile's description
         context = args.context or (profile or {}).get("description") or None
-        info("Asking Claude to explain it...")
+        info(f"Asking {ui.safe(llm.ai_name())} to explain it...")
         try:
             briefing, model = analysis.explain(record, score, verdict, context, stack, found_on,
                                                pre, excluded)
@@ -151,7 +151,7 @@ def run_akashi(args, profile: dict | None) -> int:
         return 1
     info(f"Read {len(leads)} lead(s) from AKASHI's proof history for {ui.paint(target, ui.BOLD, ui.WHITE)}")
     if args.ai and len(leads) > 5:
-        warn(f"--ai will make {len(leads)} Claude requests (one per lead).")
+        warn(f"--ai will make {len(leads)} AI requests (one per lead).")
     print()
 
     context = args.context or (profile or {}).get("description") or None
@@ -162,7 +162,7 @@ def run_akashi(args, profile: dict | None) -> int:
         if not args.ai:
             continue
         print()
-        info("Asking Claude to explain it...")
+        info(f"Asking {ui.safe(llm.ai_name())} to explain it...")
         try:
             briefing, model = analysis.explain_finding(lead, target, context)
         except Exception as e:  # missing key, network, API errors
@@ -207,7 +207,7 @@ def main() -> int:
     parser.add_argument("--akashi", metavar="FILE",
                         help="explain the leads in an AKASHI proof history (akashi/history/<target>.jsonl)")
     parser.add_argument("--cards", action="store_true", help="show the full card for every CVE in a batch")
-    parser.add_argument("--ai", action="store_true", help="have Claude write a plain-English briefing (needs ANTHROPIC_API_KEY)")
+    parser.add_argument("--ai", action="store_true", help="have AI write a plain-English briefing: Claude (needs ANTHROPIC_API_KEY), or any OpenAI-compatible model with O33_AI_URL and O33_AI_MODEL")
     parser.add_argument("--context", metavar="TEXT", help="describe your environment so the AI tailors the impact (use with --ai)")
     parser.add_argument("--profile", metavar="FILE",
                         help="your environment profile (default: ~/.kaidoku/profile.json, if it exists)")
@@ -275,7 +275,7 @@ def main() -> int:
     if batch:
         info(f"Found {len(ids)} CVEs.")
         if args.ai and len(ids) > 5:
-            warn(f"--ai will make {len(ids)} Claude requests (one per CVE).")
+            warn(f"--ai will make {len(ids)} AI requests (one per CVE).")
         if not os.environ.get("NVD_API_KEY"):
             mins, secs = divmod((len(ids) - 1) * NVD_DELAY, 60)
             warn(f"No NVD API key, so lookups are spaced out: about {mins}m {secs}s. A free key makes this ~10x faster.")
