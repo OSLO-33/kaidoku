@@ -1,5 +1,5 @@
 """
-Kaidoku as a library (v0.8): what the s33k pipeline (`s33k vet`) calls.
+KAIDOKU as a library (v0.8): what the s33k pipeline (`s33k vet`) calls.
 
 Two functions, both quiet: they print nothing and write no files, so the
 caller decides what to show and where to save. They return the same data the
@@ -24,14 +24,14 @@ API_VERSION = 1
 
 
 def explain_history(path: str, ai: bool = False, context: str | None = None) -> dict:
-    """Read an akashi proof history and explain each lead.
+    """Read an AKASHI proof history and explain each lead.
 
     Returns {"kaidoku_version", "api_version", "target", "leads": [...]},
     leads ranked most urgent first, each as akashi_import.load() builds it
     (rule, name, id, key, state, label, headline, evidence, fix, owner,
     reason, timeline...). With ai=True each lead also gets "briefing" (and
-    "model"), or "briefing_error" if that one failed. akashi's verdicts are
-    never changed. Raises ValueError for a file that isn't akashi history.
+    "model"), or "briefing_error" if that one failed. AKASHI's verdicts are
+    never changed. Raises ValueError for a file that isn't AKASHI history.
     """
     target, leads = akashi_import.load(path)
     if ai:
@@ -54,7 +54,7 @@ def lookup_cves(ids: list[str], ai: bool = False, context: str | None = None,
     EPSS, then CVSS), each {"cve", "epss", "verdict", "stack", "found_on"}
     plus "briefing" / "model" or "briefing_error" with ai=True: the same
     shape as `kaidoku --json`. "missing" lists IDs the NVD didn't return.
-    found_on maps a CVE ID to where monomi saw it. Since v0.10 each result
+    found_on maps a CVE ID to where MONOMI saw it. Since v0.10 each result
     also has "preconditions" (what an attack needs, see preconditions.py)
     and "excluded_by" (the classes of `exclusions` it falls under; [] when
     none or no exclusions were given). Neither changes the verdict.

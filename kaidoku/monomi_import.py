@@ -1,6 +1,6 @@
 """
 Read a monomi --json results file and pull out its CVEs, keeping where each
-one was found (IP + hostnames). monomi is OSLO33's recon tool; its --ports
+one was found (IP + hostnames). MONOMI is OSLO33's recon tool; its --ports
 option looks up open ports and CVEs per IP in Shodan InternetDB.
 """
 
@@ -10,12 +10,12 @@ import json
 def load(path: str) -> tuple[str, list[str], dict[str, list[dict]]]:
     """Return (target, cve_ids, found_on).
 
-    found_on maps each CVE to where monomi saw it:
+    found_on maps each CVE to where MONOMI saw it:
     {'CVE-2023-44487': [{'ip': '34.246.45.89', 'hosts': ['app.example.com']}], ...}
     CDN edge IPs are skipped: their CVEs belong to the CDN, not the target.
-    So are IPs monomi labels "not_own" (v1.23.1): someone else's server, such
+    So are IPs MONOMI labels "not_own" (v1.23.1): someone else's server, such
     as third-party hosting or a shared front door, whose CVEs belong to that
-    service. A scan from before monomi v1.23.1 has no such label, so only its
+    service. A scan from before MONOMI v1.23.1 has no such label, so only its
     CDN edges are skipped.
     """
     try:
@@ -28,7 +28,7 @@ def load(path: str) -> tuple[str, list[str], dict[str, list[dict]]]:
 
     exposure = data.get("exposure") if isinstance(data, dict) else None
     if not exposure:
-        raise ValueError(f"{path} has no port/CVE data. Run monomi with --ports --json to create one.")
+        raise ValueError(f"{path} has no port/CVE data. Run MONOMI with --ports --json to create one.")
 
     found_on = {}
     for ip, d in exposure.get("ips", {}).items():

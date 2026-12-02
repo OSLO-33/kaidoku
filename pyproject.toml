@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kaidoku"
-description = "OSLO33 / kaidoku - findings and CVEs, explained"
+description = "OSLO33 / KAIDOKU - findings and CVEs, explained"
 readme = "README.md"
 license = "AGPL-3.0-only"
 license-files = ["LICENSE"]

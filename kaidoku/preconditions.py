@@ -1,7 +1,7 @@
 """
 Preconditions (v0.10): what a CVE needs before an attack on it can work.
 
-Kaidoku's verdicts are written for defenders ("PATCH NOW"). A bug bounty
+KAIDOKU's verdicts are written for defenders ("PATCH NOW"). A bug bounty
 hunter also needs to know whether a CVE is even reportable under a
 program's rules: many programs exclude denial of service, and attacks that
 need a man in the middle, a logged-in user, or a rare setup. Sorting that
@@ -136,7 +136,7 @@ def load_exclusions(path: str) -> list[str]:
         if not word:
             continue
         if word not in EXCLUSION_CLASSES:
-            raise ValueError(f"exclusions file line {n}: '{word}' isn't a class Kaidoku knows "
+            raise ValueError(f"exclusions file line {n}: '{word}' isn't a class KAIDOKU knows "
                              f"(use: {', '.join(EXCLUSION_CLASSES)})")
         if word not in classes:
             classes.append(word)

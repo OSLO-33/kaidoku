@@ -1,5 +1,5 @@
 """
-Environment profile: describe what you run once, and kaidoku uses it every time.
+Environment profile: describe what you run once, and KAIDOKU uses it every time.
 
 A profile is a small JSON file:
 {
@@ -8,7 +8,7 @@ A profile is a small JSON file:
   "software": ["apache tomcat", "apache log4j", "nginx", "fortinet fortios"]
 }
 
-kaidoku looks for ~/.kaidoku/profile.json unless you pass --profile FILE.
+KAIDOKU looks for ~/.kaidoku/profile.json unless you pass --profile FILE.
 It lives in your home folder, not the repo, so it never gets committed.
 """
 

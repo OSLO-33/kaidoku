@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Runs the kaidoku command line: python kaidoku.py CVE-2021-44228
+Runs the KAIDOKU command line: python kaidoku.py CVE-2021-44228
 
 The code lives in the kaidoku/ package (kaidoku/cli.py). This file stays at
 the repo root so existing commands keep working. Python picks the kaidoku/

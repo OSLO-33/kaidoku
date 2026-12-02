@@ -1,9 +1,9 @@
 """
-Where Kaidoku keeps its data: reports/ (saved AI briefings) and cache/ (the
-CISA KEV catalog, refreshed every 24h). The same rule as monomi's home.py:
+Where KAIDOKU keeps its data: reports/ (saved AI briefings) and cache/ (the
+CISA KEV catalog, refreshed every 24h). The same rule as MONOMI's home.py:
 
     1. the KAIDOKU_HOME environment variable, if it's set
-    2. else the repo folder, when Kaidoku runs from a copy of the repo
+    2. else the repo folder, when KAIDOKU runs from a copy of the repo
        (`python kaidoku.py`, or `pip install -e .`): the same place as always
     3. else ~/.kaidoku (a plain `pip install`, so nothing is ever written
        inside Python's own package folder)
@@ -24,10 +24,10 @@ _NAME_LINE = re.compile(r'^\s*name\s*=\s*"kaidoku"\s*$', re.MULTILINE)
 
 
 def running_from_repo(folder: str = REPO_DIR) -> bool:
-    """True if the folder above the kaidoku/ package is a copy of the Kaidoku repo.
+    """True if the folder above the kaidoku/ package is a copy of the KAIDOKU repo.
 
     After a plain `pip install` the package sits in site-packages, where there's
-    no pyproject.toml, so nothing there can make Kaidoku think it's in the repo.
+    no pyproject.toml, so nothing there can make KAIDOKU think it's in the repo.
     The name is checked too, so some other project's pyproject.toml doesn't count.
     """
     try:
@@ -43,7 +43,7 @@ def where_data_lives() -> tuple[str, str]:
     if chosen:
         return os.path.abspath(os.path.expanduser(chosen)), f"{ENV_VAR} is set"
     if running_from_repo():
-        return REPO_DIR, "running from the Kaidoku repo folder"
+        return REPO_DIR, "running from the KAIDOKU repo folder"
     return os.path.join(os.path.expanduser("~"), ".kaidoku"), "installed package, no repo folder"
 
 

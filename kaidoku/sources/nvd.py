@@ -204,7 +204,7 @@ def _references(refs: list, limit: int = 6) -> list[dict]:
 
 
 def parse(cve: dict) -> dict:
-    """Flatten an NVD record into the fields kaidoku uses."""
+    """Flatten an NVD record into the fields KAIDOKU uses."""
     desc = next((d["value"] for d in cve.get("descriptions", []) if d.get("lang") == "en"), "")
     cwes = sorted({
         d["value"]

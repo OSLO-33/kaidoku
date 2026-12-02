@@ -51,7 +51,7 @@ def _read_cache() -> dict:
 
 
 def _index(data: dict) -> dict[str, dict]:
-    """Turn the feed into {'CVE-2021-44228': {...}, ...} in kaidoku's own field names."""
+    """Turn the feed into {'CVE-2021-44228': {...}, ...} in KAIDOKU's own field names."""
     catalog = {}
     for v in data.get("vulnerabilities", []):
         cve_id = (v.get("cveID") or "").upper()

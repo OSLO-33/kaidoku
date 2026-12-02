@@ -1,11 +1,11 @@
 """
-Read Akashi's proof history and turn it into findings Kaidoku can explain.
+Read AKASHI's proof history and turn it into findings KAIDOKU can explain.
 
-Akashi is OSLO33's lead verifier: it proves or rules out Monomi's leads and
+AKASHI is OSLO33's lead verifier: it proves or rules out MONOMI's leads and
 writes every verdict to an append-only history file, one JSON object per
-line (<akashi folder>/history/<target>.jsonl). Kaidoku only READS that file.
-It never imports Akashi and never changes a verdict: Akashi's code decided
-it, Kaidoku explains it.
+line (<AKASHI folder>/history/<target>.jsonl). KAIDOKU only READS that file.
+It never imports AKASHI and never changes a verdict: AKASHI's code decided
+it, KAIDOKU explains it.
 
 One lead can have several lines (verify, then a re-check after the fix).
 They're grouped by the lead's stable "key", so the newest line is the lead's
@@ -24,7 +24,7 @@ RULE_NAMES = {
     "takeover_unknown": "Possible subdomain takeover",
     "email_spoofing": "Email spoofing",
     "around_cdn": "Origin reachable around the CDN",
-    "exposed_file": "Files served by mistake",  # akashi v0.6.0 (mønømi v1.27 --content)
+    "exposed_file": "Files served by mistake",  # AKASHI v0.6.0 (MONOMI v1.27 --content)
     "dangling_ns": "Broken DNS delegation",  # akashi v0.7.0
     "access_between_accounts": "Broken access control between accounts",
 }
@@ -68,7 +68,7 @@ UNCLEAR_NEXT = {"access_between_accounts": ("settle what the headline says (for 
                                             "then run `akashi app verify` again with the same case file"),
                 # akashi v0.6.0: unclear means a timeout, or the host refused every path, made-up
                 # ones too (often a WAF blocking akashi), so the file's state couldn't be seen
-                "exposed_file": ("run akashi again with the program's research header (`--research FILE`): "
+                "exposed_file": ("run AKASHI again with the program's research header (`--research FILE`): "
                                  "`akashi recheck` if it was confirmed before, `akashi verify` if not. "
                                  "If every path is still refused, open the file by hand"),
                 # akashi v0.7.0: never confirmed (a free domain is a person's call); unclear says
@@ -114,7 +114,7 @@ def _state(rows: list) -> str:
 
 def _group_key(row: dict, rows: list) -> str:
     """Which lead a history line belongs to. Lines from Akashi v0.1.1 on carry
-    a stable "key". Older lines don't: like Akashi's own recheck, they join
+    a stable "key". Older lines don't: like AKASHI's own recheck, they join
     the keyed lead with the same rule and id, when exactly one exists. If
     that's ambiguous (or there's none), they stay a lead of their own, never
     a guess."""
@@ -128,11 +128,11 @@ def _group_key(row: dict, rows: list) -> str:
 def _check(row, n: int, path: str) -> dict:
     """One history line, or ValueError saying what's wrong with it."""
     if not isinstance(row, dict):
-        raise ValueError(f"{path} line {n} isn't a JSON object (expected Akashi's proof history)")
+        raise ValueError(f"{path} line {n} isn't a JSON object (expected AKASHI's proof history)")
     missing = [k for k in REQUIRED if k not in row]
     if missing:
         raise ValueError(f"{path} line {n} is missing {', '.join(missing)} "
-                         "(expected Akashi's proof history: akashi/history/<target>.jsonl)")
+                         "(expected AKASHI's proof history: akashi/history/<target>.jsonl)")
     if row["status"] not in STATUSES:
         raise ValueError(f"{path} line {n} has an unknown status {row['status']!r}")
     for k in ("evidence", "fix"):
@@ -161,12 +161,12 @@ def load(path: str) -> tuple[str, list[dict]]:
         try:
             rows.append(_check(json.loads(line), n, path))
         except json.JSONDecodeError:
-            raise ValueError(f"{path} line {n} isn't valid JSON (expected Akashi's proof history)")
+            raise ValueError(f"{path} line {n} isn't valid JSON (expected AKASHI's proof history)")
 
     targets = {r.get("target", "unknown target") for r in rows}
     if len(targets) > 1:
         raise ValueError(f"{path} mixes targets ({', '.join(sorted(targets))}); "
-                         "Akashi writes one file per target")
+                         "AKASHI writes one file per target")
 
     groups = {}
     for r in rows:  # file order is oldest first (Akashi only appends)

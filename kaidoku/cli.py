@@ -1,5 +1,5 @@
 """
-OSLO33 / kaidoku - findings and CVEs, explained. The command line.
+OSLO33 / KAIDOKU - findings and CVEs, explained. The command line.
 
 Run it as `kaidoku ...` (after pip install) or `python kaidoku.py ...` from a
 clone; both call main() below.
@@ -112,7 +112,7 @@ def lookup(cve_id: str, score: dict | None, catalog: dict, profile: dict | None,
             stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
             path = os.path.join(REPORTS_DIR, f"{cve_id}_{stamp}.md")
             header = (
-                f"# kaidoku briefing: {cve_id}\n\n"
+                f"# KAIDOKU briefing: {cve_id}\n\n"
                 f"*Generated {datetime.now():%Y-%m-%d %H:%M} · verdict: {verdict['label']} · "
                 f"model: {model}{' · tailored to your environment' if context else ''}*\n\n"
             )
@@ -141,8 +141,8 @@ def write_agent_prompt(results: list[dict], path: str) -> str:
 
 
 def run_akashi(args, profile: dict | None) -> int:
-    """Explain the leads in an akashi proof history: a card each (no AI
-    needed), a ranked table, and with --ai a briefing per lead. Akashi's
+    """Explain the leads in an AKASHI proof history: a card each (no AI
+    needed), a ranked table, and with --ai a briefing per lead. AKASHI's
     verdicts are shown as recorded; nothing here changes one."""
     try:
         target, leads = akashi_import.load(args.akashi)
@@ -174,8 +174,8 @@ def run_akashi(args, profile: dict | None) -> int:
         safe_target = re.sub(r"[^A-Za-z0-9._-]", "_", target)
         path = os.path.join(REPORTS_DIR, f"akashi_{safe_target}_{lead['id']}_{lead['rule']}_{stamp}.md")
         header = (
-            f"# kaidoku briefing: {lead['name']} ({lead['id']}) on {target}\n\n"
-            f"*Generated {datetime.now():%Y-%m-%d %H:%M} · akashi verdict: {lead['label']} · "
+            f"# KAIDOKU briefing: {lead['name']} ({lead['id']}) on {target}\n\n"
+            f"*Generated {datetime.now():%Y-%m-%d %H:%M} · AKASHI verdict: {lead['label']} · "
             f"model: {model}{' · tailored to your environment' if context else ''}*\n\n"
         )
         with open(path, "w", encoding="utf-8") as f:
@@ -197,7 +197,7 @@ def run_akashi(args, profile: dict | None) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="OSLO33 / kaidoku - findings and CVEs, explained")
+    parser = argparse.ArgumentParser(description="OSLO33 / KAIDOKU - findings and CVEs, explained")
     parser.add_argument("cves", nargs="*", metavar="CVE",
                         help="one or more CVE IDs, e.g. CVE-2021-44228 (use - to read from stdin)")
     parser.add_argument("-f", "--file", metavar="FILE",
@@ -205,7 +205,7 @@ def main() -> int:
     parser.add_argument("--monomi", metavar="FILE",
                         help="read CVEs from a monomi --json file, keeping the host/IP each was found on")
     parser.add_argument("--akashi", metavar="FILE",
-                        help="explain the leads in an akashi proof history (akashi/history/<target>.jsonl)")
+                        help="explain the leads in an AKASHI proof history (akashi/history/<target>.jsonl)")
     parser.add_argument("--cards", action="store_true", help="show the full card for every CVE in a batch")
     parser.add_argument("--ai", action="store_true", help="have Claude write a plain-English briefing (needs ANTHROPIC_API_KEY)")
     parser.add_argument("--context", metavar="TEXT", help="describe your environment so the AI tailors the impact (use with --ai)")
@@ -249,7 +249,7 @@ def main() -> int:
             fail("--akashi explains findings on its own: run CVE lookups (IDs, --file, --monomi) separately.")
             return 1
         if args.agent_prompt is not None:
-            fail("--agent-prompt works on CVEs (IDs, --file, --monomi), not akashi findings.")
+            fail("--agent-prompt works on CVEs (IDs, --file, --monomi), not AKASHI findings.")
             return 1
         return run_akashi(args, profile)
     try:

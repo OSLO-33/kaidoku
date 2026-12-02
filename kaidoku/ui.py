@@ -1,5 +1,5 @@
 """
-Terminal styling for kaidoku: the colored banner and status markers.
+Terminal styling for KAIDOKU: the colored banner and status markers.
 
 Uses plain ANSI escape codes (no extra dependency). Color turns itself off
 when output isn't a terminal (piping to a file) or when NO_COLOR is set.
@@ -62,18 +62,18 @@ LOGO_WIDTH = max(len(row) for row in LOGO)
 
 
 def banner() -> str:
-    """The big white "kaidoku" with "by Øx33 · version" under its right edge
-    (white like monomi and akashi: the OSLO33 brand is black and white).
+    """The big white "kaidoku" with "by OSLO-33 · version" under its right edge
+    (white like MONOMI and AKASHI: the OSLO33 brand is black and white).
 
     Terminals narrower than the logo get a one-line version instead,
     so the big one never wraps into a mess.
     """
-    tag_text = f"by Øx33 · v{VERSION}"
-    tag = paint("by ", GREY) + paint("Øx33", BOLD, WHITE) + paint(f" · v{VERSION}", GREY)
+    tag_text = f"by OSLO-33 · v{VERSION}"
+    tag = paint("by ", GREY) + paint("OSLO-33", BOLD, WHITE) + paint(f" · v{VERSION}", GREY)
 
     cols = shutil.get_terminal_size((110, 24)).columns
     if cols <= LOGO_WIDTH:
-        return f"\n{paint('kαidøku', BOLD, WHITE)}  {tag}\n"
+        return f"\n{paint('KAIDOKU', BOLD, WHITE)}  {tag}\n"
 
     logo = "\n".join(paint(row, WHITE) for row in LOGO)
     pad = " " * (LOGO_WIDTH - len(tag_text))

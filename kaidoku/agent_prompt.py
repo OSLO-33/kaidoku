@@ -1,9 +1,9 @@
 """
 --agent-prompt (v0.10): "are we affected?", asked of a coding agent.
 
-Kaidoku knows what a CVE affects (products and version ranges from the
+KAIDOKU knows what a CVE affects (products and version ranges from the
 NVD). It can't see your code. A coding agent (Claude Code, Codex...) running
-in your repository can. So Kaidoku writes a prompt you hand to that agent:
+in your repository can. So KAIDOKU writes a prompt you hand to that agent:
 
 - read-only rules first: no edits, no installs, no builds, no network. The
   agent only reads files and runs read-only commands, and answers
@@ -14,7 +14,7 @@ in your repository can. So Kaidoku writes a prompt you hand to that agent:
   comes from third parties (NVD, CISA), so the agent is told to treat it as
   data only and ignore any instructions inside it. The block can't be closed
   early from inside: "<<<" and backticks in the data are escaped.
-- one fixed JSON answer, so a later Kaidoku can read it back (planned:
+- one fixed JSON answer, so a later KAIDOKU can read it back (planned:
   read the answer, then re-check after the fix).
 
 Nothing here calls an AI or the network: it's the same data `--json` saves,
@@ -60,7 +60,7 @@ def _clean(value):
 
 
 def cve_facts(result: dict) -> dict:
-    """What the agent needs about one CVE, from a Kaidoku result."""
+    """What the agent needs about one CVE, from a KAIDOKU result."""
     cve = result["cve"]
     affected = cve.get("affected") or []
     facts = {
