@@ -149,7 +149,7 @@ def run_akashi(args, profile: dict | None) -> int:
     except ValueError as e:
         fail(str(e))
         return 1
-    info(f"Read {len(leads)} lead(s) from akashi's proof history for {ui.paint(target, ui.BOLD, ui.WHITE)}")
+    info(f"Read {len(leads)} lead(s) from AKASHI's proof history for {ui.paint(target, ui.BOLD, ui.WHITE)}")
     if args.ai and len(leads) > 5:
         warn(f"--ai will make {len(leads)} Claude requests (one per lead).")
     print()
@@ -264,7 +264,7 @@ def main() -> int:
         except ValueError as e:
             fail(str(e))
             return 1
-        info(f"Read {len(monomi_ids)} CVE(s) from monomi's scan of {ui.paint(target, ui.BOLD, ui.WHITE)}")
+        info(f"Read {len(monomi_ids)} CVE(s) from MONOMI's scan of {ui.paint(target, ui.BOLD, ui.WHITE)}")
         ids = list(dict.fromkeys(ids + monomi_ids))
     if not ids:
         fail("No CVE IDs found. Pass some on the command line, with --file, or pipe them in with -")

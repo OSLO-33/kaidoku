@@ -113,7 +113,7 @@ def _state(rows: list) -> str:
 
 
 def _group_key(row: dict, rows: list) -> str:
-    """Which lead a history line belongs to. Lines from Akashi v0.1.1 on carry
+    """Which lead a history line belongs to. Lines from AKASHI v0.1.1 on carry
     a stable "key". Older lines don't: like AKASHI's own recheck, they join
     the keyed lead with the same rule and id, when exactly one exists. If
     that's ambiguous (or there's none), they stay a lead of their own, never

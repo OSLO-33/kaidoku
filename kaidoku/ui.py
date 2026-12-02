@@ -264,7 +264,7 @@ def cve_card(nvd: dict, epss: dict | None, verdict: dict, stack: dict | None = N
             _row("Found on" if i == 0 else "", f"{paint(safe(loc['ip']), BOLD, WHITE)}  {hosts}")
         if len(found_on) > 3:
             _row("", paint(f"+{len(found_on) - 3} more IPs (full list with --json)", GREY))
-        _row("", paint("(from monomi · Shodan InternetDB)", GREY))
+        _row("", paint("(from MONOMI · Shodan InternetDB)", GREY))
         print()
     cvss = nvd.get("cvss")
     if cvss and cvss.get("score") is not None:
@@ -462,8 +462,8 @@ def _row_wrapped(label: str, text: str, width: int = 14) -> None:
 
 
 def finding_card(lead: dict) -> None:
-    """One lead from Akashi's proof history: its state, the proof, the fix,
-    and how it got here. Everything comes from Akashi's verdicts; nothing is
+    """One lead from AKASHI's proof history: its state, the proof, the fix,
+    and how it got here. Everything comes from AKASHI's verdicts; nothing is
     decided here. Hostnames and DNS answers come from the target, so every
     line goes through safe()."""
     from kaidoku.akashi_import import next_step, when
@@ -490,7 +490,7 @@ def finding_card(lead: dict) -> None:
             print("\n".join(lines))
     elif lead["state"] == "fixed":
         _row("Fix", paint("closed: the re-check no longer finds it", GREEN))
-    _row("", paint("(from akashi · proof history)", GREY))
+    _row("", paint("(from AKASHI · proof history)", GREY))
 
 
 def findings_table(leads: list[dict]) -> None:

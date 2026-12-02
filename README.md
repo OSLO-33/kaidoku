@@ -37,7 +37,7 @@ Most CVE pages give you a wall of text and a CVSS number. KAIDOKU combines the t
 - **"Are we affected?" prompt for a coding agent (`--agent-prompt [FILE]`):** writes a prompt you paste into Claude Code, Codex or another agent running in your repository. It's told to stay read-only (no edits, installs, builds or network), to check lockfiles first for exact versions, to treat the CVE data as untrusted (it sits in a marked block that text inside it can't close), and to answer in one fixed JSON shape: `affected` yes / no / unknown, with file, line, package and version as evidence
 - **Batch triage:** feed it a list, a scanner export, or piped input, and get a ranked table, most urgent first (KEV, then EPSS, then CVSS)
 - **Reads CVEs from any text:** Nessus/OpenVAS/Trivy exports, CSVs, emails, advisories. If a CVE ID is in there, KAIDOKU finds it
-- **Reads [MONOMI](https://github.com/OSLO-33/monomi) scans (`--monomi FILE`):** feed it MONOMI's `--json` output and every CVE keeps the host and IP it was found on. The card gets a **Found on** line, batch tables get a **Found on** column, and AI briefings name the affected hosts and suggest verifying each one. CDN edge IPs are skipped, same as in MONOMI, and so are IPs MONOMI labels as someone else's server (`not_own`, from monomi v1.23.1: third-party hosting or a shared front door)
+- **Reads [MONOMI](https://github.com/OSLO-33/monomi) scans (`--monomi FILE`):** feed it MONOMI's `--json` output and every CVE keeps the host and IP it was found on. The card gets a **Found on** line, batch tables get a **Found on** column, and AI briefings name the affected hosts and suggest verifying each one. CDN edge IPs are skipped, same as in MONOMI, and so are IPs MONOMI labels as someone else's server (`not_own`, from MONOMI v1.23.1: third-party hosting or a shared front door)
 - **Saved briefings** in `reports/` (always next to kaidoku.py, wherever you run it from), and **JSON export** (always a list, even for one CVE)
 - **Treats outside data as untrusted:** text from the NVD, CISA and Shodan is stripped of terminal escape codes before printing, and the AI is told to ignore any instructions hidden in it
 - **Explains AKASHI's proven findings (`--akashi FILE`):** reads AKASHI's proof history and gives every lead a card: its state (**CONFIRMED**, **UNCLEAR**, **FIXED**, **RULED OUT**), its history (confirmed → still open → fixed), the proof AKASHI recorded, the exact fix and who owns it, and for an unclear lead the next step that would settle it. Ranked most urgent first. Works without AI. With `--ai`, Claude writes a briefing that must cite AKASHI's evidence and is told the verdict is final: it explains AKASHI's verdict, it never changes it. Also explains AKASHI's app-logic findings (since AKASHI v0.3, e.g. broken access control between your own accounts), with the right re-check command for each kind of finding
@@ -129,7 +129,7 @@ python kaidoku.py CVE-2024-3400 CVE-2023-4966 --agent-prompt
 # Plain output (also honors NO_COLOR)
 python kaidoku.py CVE-2021-44228 --no-color
 ```
-### From monomi (OSLO33 pipeline)
+### From MONOMI (OSLO33 pipeline)
 
 Run a recon scan with [MONOMI](https://github.com/OSLO-33/monomi), then triage what it found, with each CVE tied to the server it's on:
 
@@ -144,7 +144,7 @@ python kaidoku.py --monomi ../monomi/scan.json --ai    # one briefing per CVE
 
 MONOMI's CVEs come from Shodan InternetDB, which matches them from software version banners. A **Found on** host means "this server's banner matches a vulnerable version", not confirmed exploitability. Verify the installed version on each host.
 
-### From akashi (prove, fix, re-check, explained)
+### From AKASHI (prove, fix, re-check, explained)
 
 [AKASHI](https://github.com/OSLO-33/akashi) proves MONOMI's leads and records every verdict in a proof history, one file per target. Point KAIDOKU at that file:
 
@@ -158,7 +158,7 @@ python kaidoku.py --akashi ../akashi/history/example.com.jsonl
 python kaidoku.py --akashi ../akashi/history/example.com.jsonl --ai    # one briefing per finding
 ```
 
-KAIDOKU only reads the file: it never imports AKASHI or runs a check, and it never changes a verdict. The state, history, fix and next step all come from akashi's records; the AI only explains them. `--akashi` runs on its own (look up CVEs in a separate run), and `--json` saves the findings as a list.
+KAIDOKU only reads the file: it never imports AKASHI or runs a check, and it never changes a verdict. The state, history, fix and next step all come from AKASHI's records; the AI only explains them. `--akashi` runs on its own (look up CVEs in a separate run), and `--json` saves the findings as a list.
 
 ### Environment profile
 
@@ -289,6 +289,7 @@ python3 -m pytest -v
 - [x] v0.10.5: names AKASHI v0.7.0's `dangling_ns` findings "Broken DNS delegation", and an unclear one gets its own next step: check the named nameservers by hand, confirm with the registry if one's domain has no registration found, remove the delegation or recreate the zone, then `akashi recheck`
 - [x] v0.11.0: the suite is now OSLO33 (code name 0x33), and the `0x41` command is `s33k`. The repo moved to github.com/OSLO-33/kaidoku (old links redirect). The banner reads `by Øx33`, the User-Agent `oslo33-kaidoku/...`, curated notes are marked `(OSLO33 note)`, and the AI briefings are written as OSLO33. CVE data, urgency, tags and every `kaidoku.api` field are unchanged
 - [x] v0.11.1: the tool names are written MONOMI, AKASHI and KAIDOKU everywhere they're shown, and the banner reads `by OSLO-33`. Commands (`kaidoku`, `--monomi`, `--akashi`), CVE data and every `kaidoku.api` field are unchanged
+- [x] v0.11.2: the names v0.11.1 missed ("Read N lead(s) from AKASHI's proof history", "from MONOMI's scan", the card's source lines and two README headings). Display text only
 - [ ] Read the coding agent's answer back (`--agent-answer`), then re-check after the fix
 - [ ] Version-aware stack matching (reading lockfiles for exact versions)
 - [ ] Web UI with PDF report export
