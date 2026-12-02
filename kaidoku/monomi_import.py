@@ -1,6 +1,6 @@
 """
 Read a monomi --json results file and pull out its CVEs, keeping where each
-one was found (IP + hostnames). MONOMI is OSLO33's recon tool; its --ports
+one was found (IP + hostnames). MONOMI is OSLO-33's recon tool; its --ports
 option looks up open ports and CVEs per IP in Shodan InternetDB.
 """
 

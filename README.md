@@ -2,15 +2,15 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OSLO-33/kaidoku/main/assets/kaidoku-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OSLO-33/kaidoku/main/assets/kaidoku-light.png">
-    <img src="https://raw.githubusercontent.com/OSLO-33/kaidoku/main/assets/kaidoku-banner.png" alt="KAIDOKU by OSLO33" width="420">
+    <img src="https://raw.githubusercontent.com/OSLO-33/kaidoku/main/assets/kaidoku-banner.png" alt="KAIDOKU by OSLO-33" width="420">
   </picture>
 </p>
 
-**KAIDOKU** by OSLO33: **findings and CVEs, explained.**
+**KAIDOKU** by OSLO-33: **findings and CVEs, explained.**
 
 *KAIDOKU (解読) is Japanese for "decipher".* Give it a CVE ID and it pulls the official data, tells you how urgent it really is, and (optionally) has Claude explain it in plain English: what it is, how an attack works, who's affected, and what to do. Give it [AKASHI](https://github.com/OSLO-33/akashi)'s proof history and it explains every finding AKASHI proved: what was found, the proof, the fix, and whether the fix worked.
 
-**The OSLO33 suite:** [MONOMI](https://github.com/OSLO-33/monomi) finds · [AKASHI](https://github.com/OSLO-33/akashi) proves · **KAIDOKU explains**.
+**The OSLO-33 suite:** [MONOMI](https://github.com/OSLO-33/monomi) finds · [AKASHI](https://github.com/OSLO-33/akashi) proves · **KAIDOKU explains**.
 
 Most CVE pages give you a wall of text and a CVSS number. KAIDOKU combines the three signals security teams actually use to prioritize:
 
@@ -129,7 +129,7 @@ python kaidoku.py CVE-2024-3400 CVE-2023-4966 --agent-prompt
 # Plain output (also honors NO_COLOR)
 python kaidoku.py CVE-2021-44228 --no-color
 ```
-### From MONOMI (OSLO33 pipeline)
+### From MONOMI (OSLO-33 pipeline)
 
 Run a recon scan with [MONOMI](https://github.com/OSLO-33/monomi), then triage what it found, with each CVE tied to the server it's on:
 
@@ -290,20 +290,21 @@ python3 -m pytest -v
 - [x] v0.11.0: the suite is now OSLO33 (code name 0x33), and the `0x41` command is `s33k`. The repo moved to github.com/OSLO-33/kaidoku (old links redirect). The banner reads `by Øx33`, the User-Agent `oslo33-kaidoku/...`, curated notes are marked `(OSLO33 note)`, and the AI briefings are written as OSLO33. CVE data, urgency, tags and every `kaidoku.api` field are unchanged
 - [x] v0.11.1: the tool names are written MONOMI, AKASHI and KAIDOKU everywhere they're shown, and the banner reads `by OSLO-33`. Commands (`kaidoku`, `--monomi`, `--akashi`), CVE data and every `kaidoku.api` field are unchanged
 - [x] v0.11.2: the names v0.11.1 missed ("Read N lead(s) from AKASHI's proof history", "from MONOMI's scan", the card's source lines and two README headings). Display text only
+- [x] v0.11.3: the company is written OSLO-33 (was OSLO33), including curated notes' `(OSLO-33 note)` and the AI prompts; the User-Agent `oslo33-kaidoku/...` keeps its name. Display text only
 - [ ] Read the coding agent's answer back (`--agent-answer`), then re-check after the fix
 - [ ] Version-aware stack matching (reading lockfiles for exact versions)
 - [ ] Web UI with PDF report export
 
 ## Licensing
 
-Copyright (c) 2026 OSLO33.
+Copyright (c) 2026 OSLO-33.
 
 From v0.10.4 on, KAIDOKU is licensed under the **GNU Affero General Public License v3.0 only** (AGPL-3.0-only); see [LICENSE](LICENSE). Versions before v0.10.4 were released under the MIT License and stay under it.
 
 In short: you can use, study, change and share it. If you share a changed version, or run one as a network service other people use, you must make its source available to them under the same license. This is a summary; the LICENSE text is what counts.
 
-Outside contributions need a contributor license agreement (CLA), so OSLO33 can keep licensing the project as a whole. Open an issue and ask before sending a pull request.
+Outside contributions need a contributor license agreement (CLA), so OSLO-33 can keep licensing the project as a whole. Open an issue and ask before sending a pull request.
 
 ---
 
-Built by **OSLO33**. See also [MONOMI](https://github.com/OSLO-33/monomi), passive domain recon with AI analysis.
+Built by **OSLO-33**. See also [MONOMI](https://github.com/OSLO-33/monomi), passive domain recon with AI analysis.

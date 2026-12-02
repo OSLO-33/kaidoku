@@ -1,5 +1,5 @@
 """
-OSLO33 / KAIDOKU - findings and CVEs, explained. The command line.
+OSLO-33 / KAIDOKU - findings and CVEs, explained. The command line.
 
 Run it as `kaidoku ...` (after pip install) or `python kaidoku.py ...` from a
 clone; both call main() below.
@@ -197,7 +197,7 @@ def run_akashi(args, profile: dict | None) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="OSLO33 / KAIDOKU - findings and CVEs, explained")
+    parser = argparse.ArgumentParser(description="OSLO-33 / KAIDOKU - findings and CVEs, explained")
     parser.add_argument("cves", nargs="*", metavar="CVE",
                         help="one or more CVE IDs, e.g. CVE-2021-44228 (use - to read from stdin)")
     parser.add_argument("-f", "--file", metavar="FILE",

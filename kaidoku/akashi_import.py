@@ -1,7 +1,7 @@
 """
 Read AKASHI's proof history and turn it into findings KAIDOKU can explain.
 
-AKASHI is OSLO33's lead verifier: it proves or rules out MONOMI's leads and
+AKASHI is OSLO-33's lead verifier: it proves or rules out MONOMI's leads and
 writes every verdict to an append-only history file, one JSON object per
 line (<AKASHI folder>/history/<target>.jsonl). KAIDOKU only READS that file.
 It never imports AKASHI and never changes a verdict: AKASHI's code decided
